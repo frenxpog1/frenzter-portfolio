@@ -1,631 +1,189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frenzter Padal — AI Engineer · Data Analyst · Web Developer</title>
-<meta name="description" content="Portfolio of Frenzter Padal — AI engineering, predictive analytics, modern web.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#07090f;
-  --ink:#eef2f7;
-  --dim:#7d8794;
-  --accent:#00e5ff;
-  --line:rgba(255,255,255,.08);
-  --line-strong:rgba(255,255,255,.16);
-  --pad:clamp(24px,6vw,96px);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:'Space Grotesk',system-ui,sans-serif;
-  font-weight:300;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-::selection{background:var(--accent);color:#000}
-a{color:inherit}
-
-.mono{font-family:'JetBrains Mono',monospace}
-
-/* ---------- canvas ---------- */
-#scene{position:fixed;inset:0;z-index:0}
-
-/* ---------- subtle frame ---------- */
-.vignette{position:fixed;inset:0;z-index:2;pointer-events:none;
-  background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.4) 100%)}
-#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:20}
-
-/* ---------- intro ---------- */
-#intro{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;align-items:center;justify-content:center;
-  transition:opacity .9s ease .15s,visibility 0s 1.1s}
-#intro.done{opacity:0;visibility:hidden}
-#intro .box{text-align:center}
-#intro .name{font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:var(--dim)}
-#intro .track{width:180px;height:1px;background:var(--line-strong);margin:18px auto 0;overflow:hidden}
-#intro .fill{height:100%;width:0;background:var(--accent);transition:width .3s ease}
-
-/* ---------- cursor ---------- */
-#cursor{position:fixed;top:0;left:0;width:28px;height:28px;border:1px solid rgba(238,242,247,.5);
-  border-radius:50%;z-index:40;pointer-events:none;transform:translate(-50%,-50%);
-  transition:width .25s,height .25s,border-color .25s,opacity .3s;opacity:0}
-body.mousemoved #cursor{opacity:1}
-body.hovering #cursor{width:52px;height:52px;border-color:var(--accent)}
-@media (pointer:coarse){#cursor{display:none}}
-
-/* ---------- nav ---------- */
-header{position:fixed;top:0;left:0;right:0;z-index:15;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:20px var(--pad);transition:background .4s,backdrop-filter .4s}
-header.solid{background:rgba(7,9,15,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header .brand{font-size:12px;letter-spacing:.35em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
-header .brand b{color:var(--accent);font-weight:500}
-header ul{display:flex;gap:clamp(18px,3vw,40px);list-style:none}
-header ul a{font-size:11px;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;color:var(--dim);transition:color .2s}
-header ul a:hover{color:var(--ink)}
-@media(max-width:640px){header ul{display:none}}
-
-/* ---------- fixed hud ---------- */
-#count{position:fixed;right:var(--pad);bottom:28px;z-index:15;font-size:11px;letter-spacing:.3em;color:var(--dim)}
-#count b{color:var(--ink);font-weight:400}
-@media(max-width:640px){#count{display:none}}
-
-/* ---------- layout ---------- */
-main{position:relative;z-index:5}
-section{min-height:100vh;display:flex;align-items:center;padding:120px var(--pad)}
-.wrap{width:100%;max-width:1140px;margin:0 auto}
-.half{max-width:520px}
-section[data-side="right"] .half{margin-left:auto}
-
-.label{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--accent);margin-bottom:22px;display:block}
-h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.02}
-h2{font-size:clamp(34px,4.6vw,58px);margin-bottom:24px}
-p.body{color:var(--dim);font-size:16px;line-height:1.85;font-weight:300}
-p.body b{color:var(--ink);font-weight:400}
-p.body + p.body{margin-top:16px}
-
-[data-r]{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
-[data-r].in{opacity:1;transform:none}
-
-/* ---------- hero ---------- */
-#hero{flex-direction:column;justify-content:center;text-align:center}
-#hero .over{font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--dim);margin-bottom:34px}
-#hero h1{font-size:clamp(46px,9.5vw,132px);text-transform:uppercase;letter-spacing:-.02em}
-#hero h1 .row{display:block;overflow:hidden}
-#hero h1 .row i{font-style:normal;display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
-body.ready #hero h1 .row i{transform:none}
-body.ready #hero h1 .row:nth-child(2) i{transition-delay:.1s}
-#hero h1 .row:nth-child(2) i{color:transparent;-webkit-text-stroke:1px rgba(238,242,247,.85)}
-#roles{margin-top:30px;height:20px;position:relative;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--dim)}
-#roles span{position:absolute;left:0;right:0;opacity:0;transition:opacity .6s}
-#roles span.on{opacity:1;color:var(--ink)}
-#cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.4em;
-  text-transform:uppercase;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:12px}
-#cue::after{content:"";width:1px;height:44px;background:linear-gradient(var(--accent),transparent);animation:cue 2s infinite}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}
-  51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-/* ---------- about ---------- */
-.stats{display:flex;gap:clamp(28px,5vw,64px);margin-top:42px;padding-top:30px;border-top:1px solid var(--line)}
-.stat .n{font-size:clamp(26px,3vw,38px);font-weight:600;letter-spacing:-.02em}
-.stat .n em{font-style:normal;color:var(--accent)}
-.stat .l{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);margin-top:8px}
-.portraitline{display:flex;align-items:center;gap:16px;margin-top:42px}
-.portraitline img{width:56px;height:56px;border-radius:50%;border:1px solid var(--line-strong)}
-.portraitline .who{font-size:11px;letter-spacing:.2em;color:var(--dim);line-height:1.9;text-transform:uppercase}
-.portraitline .who b{color:var(--ink);font-weight:400}
-
-/* ---------- work ---------- */
-#work .wrap{max-width:1140px}
-.works{border-top:1px solid var(--line)}
-.work{display:grid;grid-template-columns:56px 1fr auto 24px;gap:clamp(16px,3vw,40px);align-items:center;
-  padding:34px 4px;border-bottom:1px solid var(--line);text-decoration:none;
-  transition:padding .35s ease,background .35s ease}
-.work:hover{background:rgba(255,255,255,.025);padding-left:22px}
-.work .no{font-size:11px;color:var(--dim);letter-spacing:.2em}
-.work h3{font-size:clamp(20px,2.6vw,32px);font-weight:500;letter-spacing:-.02em;margin-bottom:6px}
-.work .sub{font-size:13.5px;color:var(--dim);line-height:1.7;max-width:560px;font-weight:300}
-.work .tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);text-align:right;white-space:nowrap}
-.work .arr{color:var(--dim);transition:transform .3s,color .3s}
-.work:hover .arr{transform:translate(4px,-4px);color:var(--accent)}
-@media(max-width:760px){.work{grid-template-columns:36px 1fr 20px}.work .tag{display:none}}
-
-/* ---------- skills ---------- */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);
-  border:1px solid var(--line);margin-top:8px}
-.skill{background:var(--bg);padding:30px 26px;transition:background .3s}
-.skill:hover{background:#0b0f18}
-.skill .no{font-size:10px;letter-spacing:.25em;color:var(--accent)}
-.skill h3{font-size:18px;font-weight:500;margin:12px 0 8px;letter-spacing:-.01em}
-.skill p{font-size:12.5px;color:var(--dim);line-height:1.7}
-.tools{margin-top:34px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
-.tools b{color:var(--ink);font-weight:400}
-
-/* ---------- contact ---------- */
-#contact{text-align:center}
-#contact h2{font-size:clamp(42px,7.5vw,104px)}
-#contact .mailto{display:inline-block;margin-top:30px;font-size:clamp(14px,1.8vw,19px);letter-spacing:.06em;
-  color:var(--ink);text-decoration:none;padding-bottom:8px;border-bottom:1px solid var(--accent);transition:color .25s,letter-spacing .25s}
-#contact .mailto:hover{color:var(--accent);letter-spacing:.12em}
-.socials{margin-top:48px;display:flex;justify-content:center;gap:clamp(22px,4vw,48px)}
-.socials a{font-size:11px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--dim);transition:color .2s}
-.socials a:hover{color:var(--ink)}
-
-footer{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;
-  padding:30px var(--pad);border-top:1px solid var(--line);
-  font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
-@media(max-width:640px){footer{flex-direction:column;gap:10px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Frenzter Padal — Software Developer &amp; ML Researcher</title>
+  <meta name="description" content="Web applications, Cebuano language research and esports forecasting by Frenzter Padal, a computer science student at the University of San Carlos in Cebu.">
+  <meta name="theme-color" content="#06080e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Frenzter Padal — Software Developer &amp; ML Researcher">
+  <meta property="og:description" content="Explore Cebuano language research, esports forecasting and interactive web apps built in Cebu, Philippines.">
+  <meta property="og:image" content="./assets/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/fp.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/knight.webp" as="image">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./site.js"></script>
+  <script type="module" src="./scene.mjs"></script>
 </head>
 <body>
-
-<canvas id="scene"></canvas>
-<div class="vignette"></div>
-<div id="progress"></div>
-<div id="cursor"></div>
-
-<div id="intro">
-  <div class="box">
-    <div class="name mono">Frenzter Padal</div>
-    <div class="track"><div class="fill" id="introFill"></div></div>
-  </div>
-</div>
-
-<header id="hd">
-  <a class="brand mono" href="#hero">FP<b>//</b>2026</a>
-  <ul class="mono">
-    <li><a href="#about">About</a></li>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</header>
-
-<div id="count" class="mono"><b id="countNow">01</b> / 05</div>
-
-<main>
-
-  <section id="hero" data-idx="1">
-    <div class="wrap">
-      <div class="over mono">AI · Data · Web — Cebu, Philippines</div>
-      <h1>
-        <span class="row"><i>Frenzter</i></span>
-        <span class="row"><i>Padal</i></span>
-      </h1>
-      <div id="roles" class="mono">
-        <span class="on">AI Engineer</span>
-        <span>Data Analyst</span>
-        <span>Web Developer</span>
-        <span>Predictive Modeler</span>
+  <a class="skip" href="#work">Skip to projects</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .53a11.7 11.7 0 0 0-3.7 22.8c.59.11.8-.25.8-.56l-.01-2.19c-3.25.71-3.94-1.38-3.94-1.38-.53-1.34-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.04 1.79 2.73 1.27 3.4.97.1-.76.4-1.27.74-1.56-2.6-.3-5.33-1.3-5.33-5.78 0-1.28.46-2.32 1.21-3.14-.12-.3-.52-1.48.12-3.1 0 0 .99-.31 3.22 1.2 1.87-.51 3.93-.51 5.82 0 2.23-1.51 3.21-1.2 3.21-1.2.64 1.62.24 2.8.12 3.1.75.82 1.21 1.86 1.21 3.14 0 4.49-2.74 5.47-5.35 5.77.42.36.8 1.07.8 2.16l-.02 3.21c0 .31.21.68.81.56A11.7 11.7 0 0 0 12 .53Z"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5Q15 3 12 3H6Q3 3 3 6v6q0 3 2 3"/></symbol>
+  </svg>
+  <header>
+    <nav class="frame" aria-label="Main">
+      <a href="#hero" class="logo" aria-label="Frenzter Padal, home"><img src="./assets/fp.svg" alt="" width="48" height="33"></a>
+      <div class="navlinks">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="./Frenzter-Padal-Resume.pdf" target="_blank" rel="noopener">Résumé <svg class="ico"><use href="#external"/></svg></a>
       </div>
-    </div>
-    <div id="cue" class="mono">Scroll</div>
-  </section>
-
-  <section id="about" data-idx="2" data-side="left">
-    <div class="wrap">
-      <div class="half">
-        <span class="label mono" data-r>01 — About</span>
-        <h2 data-r>Signal over noise.</h2>
-        <p class="body" data-r>
-          Computer Science student focused on <b>predictive analysis</b>. I work where
-          AI engineering, data and the modern web overlap — taking raw, messy datasets
-          and shipping things that <b>predict and decide</b>.
-        </p>
-        <p class="body" data-r>
-          Off the keyboard it's chess openings and MOBA drafts. Pattern recognition,
-          either way.
-        </p>
-        <div class="stats" data-r>
-          <div class="stat"><div class="n"><em id="c1">0</em></div><div class="l">Public repos</div></div>
-          <div class="stat"><div class="n" ><em id="c2">0</em></div><div class="l">Disciplines</div></div>
-          <div class="stat"><div class="n">CS<em>.</em></div><div class="l">Student</div></div>
+      <a class="outline" href="#contact">Let’s talk <svg class="ico"><use href="#external"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="hero" aria-labelledby="intro-title">
+      <div class="atmosphere" aria-hidden="true"><canvas id="stars"></canvas></div>
+      <div class="frame intro">
+        <div class="identity">
+          <div class="tag available"><i></i>Open to internships</div>
+          <h1 id="intro-title">Frenzter<br>Padal<span>.</span></h1>
+          <p>I build web apps and machine learning models, from Cebuano language tools to esports forecasts.</p>
+          <div class="actions">
+            <a href="#work" class="primary">View work <svg class="ico down"><use href="#arrow"/></svg></a>
+            <a class="github" href="https://github.com/frenxpog1" target="_blank" rel="noopener"><svg class="ico"><use href="#git"/></svg>GitHub<svg class="ico"><use href="#external"/></svg></a>
+          </div>
         </div>
-        <div class="portraitline" data-r>
-          <img src="https://avatars.githubusercontent.com/u/143951735?v=4" alt="Frenzter Padal">
-          <div class="who mono"><b>@frenxpog1</b><br>github.com/frenxpog1</div>
+        <div class="studio">
+          <div class="planet">
+            <div class="orbit a"></div><div class="orbit b"></div><div class="orbit c"></div>
+            <span class="flare star1"></span><span class="flare star2"></span><span class="flare star3"></span>
+            <div class="base"></div>
+            <div class="piece">
+              <img id="poster" src="./assets/knight.webp" alt="A luminous blue chess knight drawn in fine contour lines" fetchpriority="high" width="880" height="880">
+              <canvas id="sculpture" role="img" aria-label="Knight in 3D. Drag or use the arrow keys to rotate." aria-describedby="rotate-hint"></canvas>
+            </div>
+            <span id="rotate-hint" class="tag" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M8 6C1 7-2 15 10 16h5m2-10c9 2 6 9 0 9M11 12l4 4-4 4"/></svg> Drag to rotate</span>
+          </div>
+          <div class="scene-controls" hidden>
+            <button class="circle" id="prev-form" aria-label="Previous shape"><svg class="ico back"><use href="#arrow"/></svg></button>
+            <div class="tag" aria-live="polite" aria-atomic="true"><span id="number">01</span> <i>/</i> <span id="form-title">Knight</span></div>
+            <button class="circle" id="next-form" aria-label="Next shape"><svg class="ico"><use href="#arrow"/></svg></button>
+            <button class="circle" id="motion" aria-label="Pause animation" hidden>
+              <svg class="ico" viewBox="0 0 24 24"><path class="pause-bars" d="M8 6v12m8-12v12"/><path class="play-tri" d="m7 5 11 7-11 7Z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="location tag"><svg class="ico"><use href="#world"/></svg>Cebu, PH <span></span><time id="clock">UTC+8</time></div>
+      </div>
+    </section>
+    <section id="work" class="frame block" aria-labelledby="work-head">
+      <div class="tag label">01 <i></i> Portfolio</div>
+      <div class="section-head"><h2 id="work-head">Selected work<span>.</span></h2><a href="#more">More projects <svg class="ico down"><use href="#arrow"/></svg></a></div>
+      <div class="work-grid">
+        <article>
+          <a class="cover liko" data-case="likoliko" href="https://likoliko-v3.vercel.app/" aria-label="Explore Likoliko">
+            <div class="art" aria-hidden="true"><svg viewBox="0 0 600 370" class="etch" id="waves"></svg><strong>Likoliko</strong></div>
+            <span class="peek"><svg class="ico"><use href="#external"/></svg></span>
+          </a>
+          <div class="work-info"><div class="tag">Language research &nbsp;/&nbsp; Thesis</div>
+            <h3><a data-case="likoliko" href="https://likoliko-v3.vercel.app/">Likoliko</a></h3>
+            <p>Could two medicine names sound alike to a Cebuano speaker? My thesis partner and I built a tool to compare possible pronunciations.</p>
+            <div class="links"><a class="case-link" data-case="likoliko" href="https://github.com/frenxpog1/Binisaya-Calibrated-Similarity">Research <svg class="ico"><use href="#arrow"/></svg></a><a href="https://likoliko-v3.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="ico"><use href="#external"/></svg></a></div>
+          </div>
+        </article>
+        <article>
+          <a class="cover mpl" data-case="mpl" href="https://mlbb-mpl-predictor.vercel.app/" aria-label="Explore MPL Predictor">
+            <div class="art" aria-hidden="true"><svg viewBox="0 0 600 370" class="etch" id="gauge"></svg>
+              <div class="readout"><strong>65.55<span>%</span></strong><small class="tag">Pre-match accuracy</small></div></div>
+            <span class="peek"><svg class="ico"><use href="#external"/></svg></span>
+          </a>
+          <div class="work-info"><div class="tag">Machine learning &nbsp;/&nbsp; Python</div>
+            <h3><a data-case="mpl" href="https://mlbb-mpl-predictor.vercel.app/">MPL Predictor</a></h3>
+            <p>I tested whether combining team ratings could beat a simple Elo model across 3,492 professional Mobile Legends series.</p>
+            <div class="links"><a class="case-link" data-case="mpl" href="https://github.com/frenxpog1/mlbb-mpl-predictor">Model notes <svg class="ico"><use href="#arrow"/></svg></a><a href="https://mlbb-mpl-predictor.vercel.app/" target="_blank" rel="noopener">Results <svg class="ico"><use href="#external"/></svg></a></div>
+          </div>
+        </article>
+        <article>
+          <a class="cover pilots" data-case="piloters" href="https://piloters.vercel.app/" aria-label="Explore PILOTERS">
+            <div class="art" aria-hidden="true"><div class="halo"></div><img width="450" height="290" loading="lazy" src="./assets/pilot.svg" alt=""></div>
+            <span class="peek"><svg class="ico"><use href="#external"/></svg></span>
+          </a>
+          <div class="work-info"><div class="tag">Web application &nbsp;/&nbsp; Supabase</div>
+            <h3><a data-case="piloters" href="https://piloters.vercel.app/">PILOTERS</a></h3>
+            <p>A coaching marketplace demo where players compare specialists, agree on a time and track a booking while keeping control of their accounts.</p>
+            <div class="links"><a class="case-link" data-case="piloters" href="https://piloters.vercel.app/">Booking flow <svg class="ico"><use href="#arrow"/></svg></a><a href="https://piloters.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="ico"><use href="#external"/></svg></a></div>
+          </div>
+        </article>
+        <article>
+          <a class="cover tinig" data-case="tinig" href="https://tinig-studio-xi.vercel.app/" aria-label="Explore Tinig Studio">
+            <div class="art" aria-hidden="true"><svg class="etch" id="voice" viewBox="0 0 600 370"></svg><strong>tinig<span>studio</span></strong></div>
+            <span class="peek"><svg class="ico"><use href="#external"/></svg></span>
+          </a>
+          <div class="work-info"><div class="tag">Audio tools &nbsp;/&nbsp; Web Audio API</div>
+            <h3><a data-case="tinig" href="https://tinig-studio-xi.vercel.app/">Tinig Studio</a></h3>
+            <p>A mobile recording studio that turns a short voice sample and a script into English or Tagalog narration.</p>
+            <div class="links"><a class="case-link" data-case="tinig" href="https://github.com/frenxpog1/tinig-studio">Audio pipeline <svg class="ico"><use href="#arrow"/></svg></a><a href="https://tinig-studio-xi.vercel.app/" target="_blank" rel="noopener">Open studio <svg class="ico"><use href="#external"/></svg></a></div>
+          </div>
+        </article>
+      </div>
+      <div id="more">
+        <h3>More projects</h3>
+        <ul class="index">
+          <li><a href="https://frenzsociety.vercel.app/" target="_blank" rel="noopener"><b>Frenz Society</b><span>Town simulation with autonomous residents</span><small>Canvas</small><svg class="ico"><use href="#external"/></svg></a></li>
+          <li><a href="https://github.com/frenxpog1/JEFF-CPU-Scheduling-Simulator" target="_blank" rel="noopener"><b>JEFF</b><span>CPU scheduling simulator for our OS class</span><small>TypeScript</small><svg class="ico"><use href="#external"/></svg></a></li>
+          <li><a href="https://github.com/frenxpog1/price-tracker-lazada" target="_blank" rel="noopener"><b>Price Tracker</b><span>Price history for Philippine online stores</span><small>FastAPI · React</small><svg class="ico"><use href="#external"/></svg></a></li>
+          <li><a href="https://github.com/frenxpog1/aquaruse" target="_blank" rel="noopener"><b>AquarUse</b><span>Laundry orders, inventory and staff roles</span><small>PHP · SQL</small><svg class="ico"><use href="#external"/></svg></a></li>
+          <li><a href="https://confusable-drugs.vercel.app/demo.html" target="_blank" rel="noopener"><b>LASA Review</b><span>Blinded review workflow for our thesis</span><small>Research demo</small><svg class="ico"><use href="#external"/></svg></a></li>
+        </ul>
+        <a class="all" href="https://github.com/frenxpog1?tab=repositories" target="_blank" rel="noopener">Browse all repositories <svg class="ico"><use href="#external"/></svg></a>
+      </div>
+    </section>
+    <section class="frame block" id="about" aria-labelledby="about-head">
+      <div class="tag label">02 <i></i> About</div>
+      <div class="about-grid">
+        <div>
+          <h2 id="about-head">Hi, I’m Frenz<span>.</span></h2>
+          <p>I’m from Tacloban, Leyte, and I study computer science at the University of San Carlos in Cebu.</p>
+          <p>In chess, I like to look for the move that breaks my plan. I do the same thing with code. For my thesis, that meant asking whether a simpler method could rank similar names just as well. For match predictions, it meant checking what I could have known before each game.</p>
+          <p>I’m looking for an internship in software development or applied machine learning.</p>
+          <a href="./Frenzter-Padal-Resume.pdf" class="all" target="_blank" rel="noopener">Read my résumé <svg class="ico"><use href="#external"/></svg></a>
+        </div>
+        <div class="chess-study" hidden>
+          <div id="board" role="img" aria-label="Chessboard"></div>
+          <div class="moves"><strong>Ruy Lopez</strong>
+            <div class="stepper"><button id="move-back" aria-label="Previous move" class="circle"><svg class="ico back"><use href="#arrow"/></svg></button>
+            <output id="move"></output>
+            <button id="move-next" aria-label="Next move" class="circle"><svg class="ico"><use href="#arrow"/></svg></button></div></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="work" data-idx="3">
-    <div class="wrap">
-      <span class="label mono" data-r>02 — Selected work</span>
-      <h2 data-r>Built to predict.</h2>
-      <div class="works" data-r>
-        <a class="work" href="https://github.com/frenxpog1/FrenzPredictionModel" target="_blank" rel="noopener">
-          <span class="no mono">001</span>
-          <span><h3>FrenzPredictionModel</h3>
-            <span class="sub">Machine-learning match prediction for Mobile Legends — draft in, win probability out.</span></span>
-          <span class="tag mono">JavaScript · ML</span>
-          <span class="arr">↗</span>
-        </a>
-        <a class="work" href="https://github.com/frenxpog1/frenxpog1" target="_blank" rel="noopener">
-          <span class="no mono">002</span>
-          <span><h3>Living GitHub profile</h3>
-            <span class="sub">Self-updating README — automated metrics, animated headers, contribution snake.</span></span>
-          <span class="tag mono">Actions · Automation</span>
-          <span class="arr">↗</span>
-        </a>
-        <a class="work" href="https://github.com/frenxpog1?tab=repositories" target="_blank" rel="noopener">
-          <span class="no mono">003</span>
-          <span><h3>The archive</h3>
-            <span class="sub">22 repositories of AI, scraping and web experiments — browse the full index.</span></span>
-          <span class="tag mono">@frenxpog1</span>
-          <span class="arr">↗</span>
-        </a>
+      <dl class="stack">
+        <div><dt>Data &amp; modeling</dt><dd>Python, pandas, NumPy, SQL</dd></div>
+        <div><dt>Web development</dt><dd>TypeScript, React, Next.js, CSS</dd></div>
+        <div><dt>APIs &amp; databases</dt><dd>FastAPI, Node.js, PostgreSQL, Supabase</dd></div>
+      </dl>
+    </section>
+    <section class="block contact" id="contact" aria-labelledby="contact-head">
+      <div class="frame">
+        <div class="tag label">03 <i></i> Contact</div>
+        <h2 id="contact-head">Let’s talk<span>.</span></h2>
+        <div class="email"><a href="mailto:frenzterp@gmail.com">frenzterp@gmail.com</a>
+          <button id="copy-email" aria-label="Copy email address" title="Copy email address" class="circle" hidden><svg class="ico"><use href="#copy"/></svg></button>
+          <span id="copy-message" role="status"></span>
+        </div>
+        <nav class="socials" aria-label="Social links">
+          <a href="https://github.com/frenxpog1" target="_blank" rel="noopener">GitHub <svg class="ico"><use href="#external"/></svg></a>
+          <a href="https://www.linkedin.com/in/frenzter-padal-702a842b8/" target="_blank" rel="noopener">LinkedIn <svg class="ico"><use href="#external"/></svg></a>
+          <a href="https://github.com/frenzteriod-hub" target="_blank" rel="noopener">Research GitHub <svg class="ico"><use href="#external"/></svg></a>
+        </nav>
+        <footer><span>© 2026 Frenzter Padal</span><a href="#hero">Back to top <svg class="ico up"><use href="#arrow"/></svg></a></footer>
       </div>
-    </div>
-  </section>
-
-  <section id="skills" data-idx="4" data-side="right">
-    <div class="wrap">
-      <div class="half">
-        <span class="label mono" data-r>03 — Capabilities</span>
-        <h2 data-r>The stack.</h2>
+    </section>
+  </main>
+  <dialog aria-labelledby="detail-title">
+    <div class="detail">
+      <div class="dialog-head"><div class="tag" id="detail-label"></div>
+        <button class="circle" id="close" aria-label="Close project" autofocus><svg class="ico" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
-      <div class="skills" data-r>
-        <div class="skill"><span class="no mono">/01</span><h3>AI Engineering</h3><p>Models, pipelines and agentic tooling.</p></div>
-        <div class="skill"><span class="no mono">/02</span><h3>Predictive Analytics</h3><p>Forecasting and classification on real data.</p></div>
-        <div class="skill"><span class="no mono">/03</span><h3>Data Analysis</h3><p>Cleaning, exploration, insight.</p></div>
-        <div class="skill"><span class="no mono">/04</span><h3>Web Scraping</h3><p>Extraction and automation at scale.</p></div>
-        <div class="skill"><span class="no mono">/05</span><h3>Web Development</h3><p>Fast, modern JavaScript interfaces.</p></div>
-      </div>
-      <div class="tools mono" data-r>Tooling — <b>Gemini · Claude Code · Codex · Cursor</b></div>
+      <div id="detail-content"></div>
     </div>
-  </section>
-
-  <section id="contact" data-idx="5">
-    <div class="wrap">
-      <span class="label mono" data-r style="display:block">04 — Contact</span>
-      <h2 data-r>Let's talk.</h2>
-      <a class="mailto mono" data-r href="mailto:frenzterp@gmail.com">frenzterp@gmail.com</a>
-      <div class="socials mono" data-r>
-        <a href="https://github.com/frenxpog1" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/frenzter-padal-702a842b8/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.facebook.com/frenzpog1" target="_blank" rel="noopener">Facebook</a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="mono">
-  <span>© 2026 Frenzter Padal</span>
-  <span>Rendered in real time — Three.js</span>
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-(function(){
-"use strict";
-var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var isMobile = window.matchMedia("(max-width: 760px)").matches || ("ontouchstart" in window);
-
-/* ---------- intro ---------- */
-var fill = document.getElementById("introFill");
-var ip = 0;
-var iT = setInterval(function(){
-  ip += 18 + Math.random() * 22;
-  if (ip >= 100){ ip = 100; clearInterval(iT);
-    setTimeout(function(){
-      document.getElementById("intro").classList.add("done");
-      document.body.classList.add("ready");
-    }, 250);
-  }
-  fill.style.width = ip + "%";
-}, 130);
-
-/* ---------- three ---------- */
-var renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("scene"), antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setClearColor(0x07090f, 1);
-
-var scene = new THREE.Scene();
-var camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, .1, 200);
-camera.position.set(0, 0, 22);
-
-var N = isMobile ? 2200 : 5200;
-
-/* ----- shape generators (each returns Float32Array of N*3) ----- */
-function jitter(a, amt){
-  for (var i = 0; i < a.length; i++) a[i] += (Math.random() - .5) * amt;
-  return a;
-}
-function shapeSphere(){
-  var a = new Float32Array(N * 3), R = 6.2;
-  for (var i = 0; i < N; i++){
-    var y = 1 - (i / (N - 1)) * 2;
-    var r = Math.sqrt(1 - y * y);
-    var th = i * 2.399963;
-    a[i*3] = Math.cos(th) * r * R;
-    a[i*3+1] = y * R;
-    a[i*3+2] = Math.sin(th) * r * R;
-  }
-  return jitter(a, .18);
-}
-function shapeKnot(){
-  var a = new Float32Array(N * 3), S = 2.35;
-  for (var i = 0; i < N; i++){
-    var t = (i / N) * Math.PI * 2;
-    var x = (Math.sin(t) + 2 * Math.sin(2 * t)) * S;
-    var y = (Math.cos(t) - 2 * Math.cos(2 * t)) * S;
-    var z = (-Math.sin(3 * t)) * S * 1.15;
-    a[i*3] = x; a[i*3+1] = y; a[i*3+2] = z;
-  }
-  return jitter(a, .55);
-}
-function shapeHelix(){
-  var a = new Float32Array(N * 3);
-  var H = 13, R = 2.6, turns = Math.PI * 5;
-  for (var i = 0; i < N; i++){
-    var f = Math.random();
-    var t = f * turns;
-    var y = -H / 2 + f * H;
-    var which = i % 5;
-    if (which < 2){            /* strand A */
-      a[i*3] = Math.cos(t) * R; a[i*3+1] = y; a[i*3+2] = Math.sin(t) * R;
-    } else if (which < 4){     /* strand B */
-      a[i*3] = Math.cos(t + Math.PI) * R; a[i*3+1] = y; a[i*3+2] = Math.sin(t + Math.PI) * R;
-    } else {                   /* rung */
-      var s = Math.random();
-      a[i*3] = Math.cos(t) * R * (1 - 2 * s) ;
-      a[i*3+1] = y;
-      a[i*3+2] = Math.sin(t) * R * (1 - 2 * s);
-    }
-  }
-  return jitter(a, .22);
-}
-function shapePawn(){
-  var a = new Float32Array(N * 3);
-  for (var i = 0; i < N; i++){
-    var pick = Math.random(), x, y, z, r, th2 = Math.random() * Math.PI * 2;
-    if (pick < .22){                 /* base */
-      r = 1.6 + Math.random() * 1.15;
-      y = -4.6 + Math.random() * .75;
-      x = Math.cos(th2) * r; z = Math.sin(th2) * r;
-    } else if (pick < .55){          /* tapered stem */
-      var f2 = Math.random();
-      r = (1.35 - f2 * .85) * (0.8 + Math.random() * .25);
-      y = -3.8 + f2 * 4.6;
-      x = Math.cos(th2) * r; z = Math.sin(th2) * r;
-    } else if (pick < .68){          /* collar */
-      var tr = .95, tube = .22 * Math.random();
-      var th3 = Math.random() * Math.PI * 2;
-      r = tr + Math.cos(th3) * (0.18 + tube);
-      y = 1.15 + Math.sin(th3) * (0.18 + tube);
-      x = Math.cos(th2) * r; z = Math.sin(th2) * r;
-    } else {                          /* head */
-      var u = Math.random() * 2 - 1, phi = Math.random() * Math.PI * 2;
-      var hr = 1.5 * Math.cbrt(0.55 + Math.random() * .45);
-      var sr = Math.sqrt(1 - u * u);
-      x = Math.cos(phi) * sr * hr; z = Math.sin(phi) * sr * hr;
-      y = 2.7 + u * hr;
-    }
-    a[i*3] = x * 1.28; a[i*3+1] = y * 1.28 + .4; a[i*3+2] = z * 1.28;
-  }
-  return a;
-}
-function shapeGalaxy(){
-  var a = new Float32Array(N * 3), arms = 3;
-  for (var i = 0; i < N; i++){
-    var arm = i % arms;
-    var r = Math.pow(Math.random(), .72) * 8.2 + .4;
-    var ang = arm * (Math.PI * 2 / arms) + r * .5 + (Math.random() - .5) * .38;
-    var y = (Math.random() - .5) * (Math.random() - .5) * 2.2 * (1 - r / 9.5);
-    a[i*3] = Math.cos(ang) * r;
-    a[i*3+1] = y;
-    a[i*3+2] = Math.sin(ang) * r;
-  }
-  return a;
-}
-var shapes = [shapeSphere(), shapeKnot(), shapeHelix(), shapePawn(), shapeGalaxy()];
-
-/* per-section object settings: x offset, opacity, scale */
-var offX = isMobile ? [0,0,0,0,0] : [0, 5.4, 0, -5.6, 0];
-var offOp = [.95, .8, .3, .8, .95];
-var offSc = [1, .92, 1.25, .95, 1];
-
-/* ----- points object ----- */
-var geo = new THREE.BufferGeometry();
-var cur = new Float32Array(shapes[0]);           /* live positions */
-geo.setAttribute("position", new THREE.BufferAttribute(cur, 3));
-
-var cols = new Float32Array(N * 3);
-var cA = new THREE.Color(0xdfeaf5), cB = new THREE.Color(0x00e5ff), cC = new THREE.Color(0x007bff);
-for (var ci = 0; ci < N; ci++){
-  var c = Math.random();
-  var col = c < .78 ? cA : (c < .92 ? cB : cC);
-  cols[ci*3] = col.r; cols[ci*3+1] = col.g; cols[ci*3+2] = col.b;
-}
-geo.setAttribute("color", new THREE.BufferAttribute(cols, 3));
-
-var mat = new THREE.PointsMaterial({
-  size: isMobile ? .075 : .06,
-  vertexColors: true,
-  transparent: true,
-  opacity: .95,
-  blending: THREE.AdditiveBlending,
-  depthWrite: false
-});
-var points = new THREE.Points(geo, mat);
-scene.add(points);
-
-/* faint static starfield */
-var sN = isMobile ? 260 : 620;
-var sGeo = new THREE.BufferGeometry();
-var sPos = new Float32Array(sN * 3);
-for (var si = 0; si < sN; si++){
-  sPos[si*3] = (Math.random() - .5) * 120;
-  sPos[si*3+1] = (Math.random() - .5) * 70;
-  sPos[si*3+2] = -30 - Math.random() * 60;
-}
-sGeo.setAttribute("position", new THREE.BufferAttribute(sPos, 3));
-var stars = new THREE.Points(sGeo, new THREE.PointsMaterial({
-  color: 0x3a4a5f, size: .09, transparent: true, opacity: .8, depthWrite: false
-}));
-scene.add(stars);
-
-/* ---------- scroll mapping ---------- */
-var sections = Array.prototype.slice.call(document.querySelectorAll("section"));
-var centers = [];
-function measure(){
-  centers = sections.map(function(s){ return s.offsetTop + s.offsetHeight / 2; });
-}
-measure();
-window.addEventListener("resize", function(){
-  measure();
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-var seg = 0, segT = 0, scrollP = 0;
-function onScroll(){
-  var cs = window.scrollY + window.innerHeight / 2;
-  var max = document.documentElement.scrollHeight - window.innerHeight;
-  scrollP = max > 0 ? window.scrollY / max : 0;
-  document.getElementById("progress").style.width = (scrollP * 100).toFixed(2) + "%";
-  document.getElementById("hd").classList.toggle("solid", window.scrollY > 40);
-  if (cs <= centers[0]){ seg = 0; segT = 0; return; }
-  if (cs >= centers[centers.length - 1]){ seg = centers.length - 2; segT = 1; return; }
-  for (var i = 0; i < centers.length - 1; i++){
-    if (cs >= centers[i] && cs < centers[i + 1]){
-      seg = i;
-      segT = (cs - centers[i]) / (centers[i + 1] - centers[i]);
-      return;
-    }
-  }
-}
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-/* ---------- mouse ---------- */
-var mx = 0, my = 0, smx = 0, smy = 0;
-window.addEventListener("mousemove", function(e){
-  mx = (e.clientX / window.innerWidth - .5) * 2;
-  my = (e.clientY / window.innerHeight - .5) * 2;
-  document.body.classList.add("mousemoved");
-  cx = e.clientX; cy = e.clientY;
-});
-
-/* ---------- render loop ---------- */
-var tmp = new Float32Array(N * 3);
-var clock = new THREE.Clock();
-function ease(t){ return t * t * (3 - 2 * t); }
-
-function tick(){
-  requestAnimationFrame(tick);
-  var t = clock.getElapsedTime();
-  var e = ease(segT);
-  var A = shapes[seg], B = shapes[Math.min(seg + 1, shapes.length - 1)];
-
-  /* blended target + spring toward it */
-  var k = reduced ? 1 : .075;
-  for (var i = 0; i < N * 3; i++){
-    var target = A[i] + (B[i] - A[i]) * e;
-    cur[i] += (target - cur[i]) * k;
-  }
-  geo.attributes.position.needsUpdate = true;
-
-  /* object placement per section */
-  var ox = offX[seg] + (offX[seg + 1] !== undefined ? (offX[seg + 1] - offX[seg]) * e : 0);
-  var oo = offOp[seg] + (offOp[seg + 1] !== undefined ? (offOp[seg + 1] - offOp[seg]) * e : 0);
-  var os = offSc[seg] + (offSc[seg + 1] !== undefined ? (offSc[seg + 1] - offSc[seg]) * e : 0);
-  points.position.x += (ox - points.position.x) * .06;
-  mat.opacity += (oo - mat.opacity) * .06;
-  points.scale.x += (os - points.scale.x) * .05;
-  points.scale.y = points.scale.z = points.scale.x;
-
-  /* rotation: idle + scroll scrub */
-  points.rotation.y = t * .12 + scrollP * Math.PI * 1.6;
-  points.rotation.x = Math.sin(t * .2) * .08 + scrollP * .3;
-
-  stars.rotation.y = t * .004;
-
-  /* camera parallax only — fixed dolly */
-  smx += (mx - smx) * .04; smy += (my - smy) * .04;
-  if (!reduced){
-    camera.position.x = smx * 1.1;
-    camera.position.y = -smy * .7;
-  }
-  camera.lookAt(0, 0, 0);
-
-  renderer.render(scene, camera);
-}
-tick();
-
-/* ---------- cursor ---------- */
-var cursorEl = document.getElementById("cursor");
-var cx = -100, cy = -100, rx = -100, ry = -100;
-(function cur2(){
-  requestAnimationFrame(cur2);
-  rx += (cx - rx) * .18; ry += (cy - ry) * .18;
-  cursorEl.style.transform = "translate(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px) translate(-50%,-50%)";
-})();
-Array.prototype.forEach.call(document.querySelectorAll("a,.work,.skill"), function(el){
-  el.addEventListener("mouseenter", function(){ document.body.classList.add("hovering"); });
-  el.addEventListener("mouseleave", function(){ document.body.classList.remove("hovering"); });
-});
-
-/* ---------- role crossfade ---------- */
-var roleEls = document.querySelectorAll("#roles span");
-var rIdx = 0;
-setInterval(function(){
-  roleEls[rIdx].classList.remove("on");
-  rIdx = (rIdx + 1) % roleEls.length;
-  roleEls[rIdx].classList.add("on");
-}, 2600);
-
-/* ---------- reveals ---------- */
-var io = new IntersectionObserver(function(es){
-  es.forEach(function(en){
-    if (en.isIntersecting){
-      var list = en.target.querySelectorAll("[data-r]");
-      list.forEach(function(el, i){ setTimeout(function(){ el.classList.add("in"); }, i * 90); });
-      io.unobserve(en.target);
-    }
-  });
-}, { threshold: .22 });
-sections.forEach(function(s){ io.observe(s); });
-
-/* ---------- section counter ---------- */
-var countEl = document.getElementById("countNow");
-var cio = new IntersectionObserver(function(es){
-  es.forEach(function(en){
-    if (en.isIntersecting) countEl.textContent = "0" + en.target.dataset.idx;
-  });
-}, { threshold: .55 });
-sections.forEach(function(s){ cio.observe(s); });
-
-/* ---------- counters ---------- */
-var done = false;
-var nio = new IntersectionObserver(function(es){
-  es.forEach(function(en){
-    if (en.isIntersecting && !done){
-      done = true;
-      [["c1", 22], ["c2", 3]].forEach(function(pair){
-        var el = document.getElementById(pair[0]), end = pair[1], st = null;
-        function stp(ts){
-          if (!st) st = ts;
-          var p = Math.min((ts - st) / 1200, 1);
-          el.textContent = Math.floor(p * end);
-          if (p < 1) requestAnimationFrame(stp);
-        }
-        requestAnimationFrame(stp);
-      });
-    }
-  });
-}, { threshold: .4 });
-nio.observe(document.getElementById("about"));
-})();
-</script>
+  </dialog>
 </body>
 </html>
