@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview --port 4173",
     "preview:file": "node checks/preview.mjs",
-    "test": "node --test checks/*.test.mjs"
+    "test": "node --test checks/*.test.mjs",
+    "build:archive": "node checks/preview.mjs --archive",
+    "check:archive": "node checks/preview.mjs --archive --check"
   },
   "dependencies": {
     "three": "^0.174.0"

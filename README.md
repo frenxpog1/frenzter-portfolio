@@ -1,6 +1,10 @@
+[![Frenzter Padal — software and machine learning](public/assets/social.jpg)](https://github.com/frenxpog1/frenzter-portfolio/archive/refs/heads/main.zip)
+
 # Frenzter Padal
 
-[Portfolio](https://frenzter-portfolio.vercel.app/) · [Résumé](Frenzter-Padal-Resume.pdf) · [GitHub](https://github.com/frenxpog1)
+**[Download the 3D portfolio](https://github.com/frenxpog1/frenzter-portfolio/archive/refs/heads/main.zip)** · Unzip the folder and open **Open-Portfolio.html** in a browser. Keep the extracted folder together. The animation and résumé work offline. External projects need an internet connection.
+
+[Website](https://frenzter-portfolio.vercel.app/) · [Résumé](Frenzter-Padal-Resume.pdf) · [GitHub](https://github.com/frenxpog1)
 
 I study computer science at the University of San Carlos in Cebu. My portfolio pairs a moving 3D chess knight with the things I build, from Cebuano language research to professional Mobile Legends forecasts.
 
@@ -21,6 +25,8 @@ Use Node.js 22 or later. Run `npm ci` and `npm run dev`. The portfolio requires 
 | `npm test` | Check the project data, navigation, particle transitions, chess replay and fallback renderer. |
 | `npm run build` | Build the production site in `dist/`. |
 | `npm run preview` | Serve the production build locally. |
+| `npm run build:archive` | Regenerate the browser-ready entry point before committing site changes. |
+| `npm run check:archive` | Check that the downloadable page matches the source. |
 | `npm run preview:file` | Create a standalone HTML copy with fonts, artwork and the résumé embedded. |
 
 The [portfolio data](src/shared/portfolioData.js) supplies the links, interactive examples and research notes. The [renderer](src/folio/stage.js) uses Three.js and switches to Canvas when WebGL is unavailable. Drag the sculpture or use the arrow keys, press Home to reset it, or pause animation from the header. The site respects reduced motion and starts with sound off.
