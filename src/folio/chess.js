@@ -159,7 +159,6 @@ export function chess(invalidate){
     $('note').textContent=ply?line[ply-1][3]:'Watch the first four moves of the Ruy Lopez.';
     $('back').disabled=ply===0;$('forward').disabled=ply===line.length;
     auto.setAttribute('aria-pressed',String(replay.auto));
-    auto.textContent=replay.auto?'Ⅱ Auto':'▷ Auto';
     dirty=true;
   }
   function fallback(){

@@ -21,6 +21,13 @@
   <link rel="stylesheet" href="/src/folio/site.css">
 </head>
 <body>
+<svg class="icon-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow-out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+  <symbol id="arrow-down" viewBox="0 0 20 20"><path d="M10 2v16m-7-7 7 7 7-7"/></symbol>
+  <symbol id="arrow-up" viewBox="0 0 20 20"><path d="M10 18V2M3 9l7-7 7 7"/></symbol>
+  <symbol id="arrow-left" viewBox="0 0 20 20"><path d="M18 10H2m7-7-7 7 7 7"/></symbol>
+  <symbol id="arrow-right" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></symbol>
+</svg>
 <a class="skip" href="#work">Skip to projects</a>
 <div class="sky">
   <canvas id="stars" aria-hidden="true"></canvas>
@@ -32,11 +39,11 @@
 </div>
 <header>
   <a class="brand" href="#home" aria-label="Frenzter Padal, home"><img src="/assets/fp.svg" width="44" height="31" alt=""></a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="/Frenzter-Padal-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="/Frenzter-Padal-Resume.pdf" target="_blank" rel="noopener">Résumé <svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a></nav>
   <div class="tools">
     <button id="sound" aria-pressed="false" title="Enable sound" aria-label="Sound effects"><i></i><i></i><i></i><i></i><i></i></button>
     <button id="motion" aria-label="Pause motion" title="Pause motion"><i></i></button>
-    <a class="talk" href="#contact">Let’s talk <span>↗</span></a>
+    <a class="talk" href="#contact">Let’s talk <svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a>
   </div>
   <i class="meter" aria-hidden="true"></i>
 </header>
@@ -48,7 +55,7 @@
     <div class="dock" aria-hidden="true"></div>
     <div class="intro">
       <p>Software developer <em>&amp;</em> ML researcher</p>
-      <div class="actions"><a class="primary" href="#work">View work <span>↓</span></a><a class="out" href="https://github.com/frenxpog1">GitHub <span>↗</span></a></div>
+      <div class="actions"><a class="primary" href="#work">View work <svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-down"/></svg></a><a class="out" href="https://github.com/frenxpog1">GitHub <svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a></div>
     </div>
     <div class="location micro"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/></svg>Cebu, PH <time></time></div>
     <a class="scroll" href="#work" aria-label="Scroll to selected work"></a>
@@ -72,7 +79,7 @@
       <div class="copy">
         <h2>More <em>builds.</em></h2>
         <div id="more"></div>
-        <a class="out" href="https://github.com/frenxpog1?tab=repositories">All repositories <span>↗</span></a>
+        <a class="out" href="https://github.com/frenxpog1?tab=repositories">All repositories <svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a>
       </div>
     </section>
   </section>
@@ -82,12 +89,12 @@
       <h2 id="me">Hi, I’m <em>Frenz.</em></h2>
       <p>I’m from Tacloban, Leyte. I study computer science at the University of San Carlos in Cebu.</p>
       <p>In chess, I look for the move that breaks my plan. I do the same with code. For my thesis, I tested whether a simpler method could rank similar names just as well. For match forecasts, I check what I could have known before each game.</p>
-      <a class="out" href="/Frenzter-Padal-Resume.pdf">Read my résumé <span>↗</span></a>
+      <a class="out" href="/Frenzter-Padal-Resume.pdf">Read my résumé <svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a>
     </div>
     <figure class="dock">
       <canvas id="chess3d" role="img" aria-label="Ruy Lopez opening" hidden></canvas>
       <div id="board" role="img"></div>
-      <figcaption><span>Ruy Lopez</span><button id="chess-auto" class="auto-switch" aria-pressed="true" aria-label="Automatically replay opening">Ⅱ Auto</button><button id="back" aria-label="Previous move">←</button><b id="move"></b><button id="forward" aria-label="Next move">→</button></figcaption>
+      <figcaption><span>Ruy Lopez</span><button id="chess-auto" class="auto-switch" aria-pressed="true" aria-label="Automatically replay opening">Auto</button><button id="back" aria-label="Previous move"><svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-left"/></svg></button><b id="move"></b><button id="forward" aria-label="Next move"><svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-right"/></svg></button></figcaption>
       <p id="note"></p>
     </figure>
     <div id="skills"></div>
@@ -97,9 +104,9 @@
     <div class="copy">
       <h2>Let’s <em>talk.</em></h2>
       <div class="email"><a href="mailto:frenzterp@gmail.com">frenzterp@gmail.com</a><button id="copy" aria-label="Copy email address">Copy</button></div>
-      <div class="actions"><a class="out" href="https://github.com/frenxpog1">GitHub <span>↗</span></a><a class="out" href="https://www.linkedin.com/in/frenzter-padal-702a842b8/">LinkedIn <span>↗</span></a><a class="out" href="https://github.com/frenzteriod-hub">Research <span>↗</span></a></div>
+      <div class="actions"><a class="out" href="https://github.com/frenxpog1">GitHub <svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a><a class="out" href="https://www.linkedin.com/in/frenzter-padal-702a842b8/">LinkedIn <svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a><a class="out" href="https://github.com/frenzteriod-hub">Research <svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg></a></div>
     </div>
-    <footer>© 2026 Frenzter Padal <a href="#home">Back to top ↑</a></footer>
+    <footer>©&#xfe0e; 2026 Frenzter Padal <a href="#home">Back to top <svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-up"/></svg></a></footer>
   </section>
 </main>
 <dialog aria-labelledby="project-name"><button id="close" aria-label="Close case study">×</button><div id="study"></div></dialog>

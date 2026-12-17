@@ -42,6 +42,18 @@ test('Likoliko separates the pronunciation prototype from the public review simu
 import {readFileSync} from 'node:fs';
 import {RUY_LOPEZ_MOVES,computeBoardState} from '../src/shared/portfolioData.js';
 
+test('navigation, project links and replay controls use icons independent of emoji fonts',()=>{
+  const files=['index.html','src/folio/work.js','src/folio/chess.js','src/folio/site.css','src/shared/portfolioData.js'];
+  const markup=files.map(file=>readFileSync(file,'utf8')).join('\n');
+  assert.doesNotMatch(markup,/[\u2190-\u21ff\uFE0F\u25b6\u25b7\u25c0\u23f8]/u);
+  const icons=[...markup.matchAll(/<svg class="arrow"([^>]*)><use href="#(arrow-[a-z]+)"/g)];
+  assert.ok(icons.length>0);
+  for(const [,attributes,id] of icons){
+    assert.match(attributes,/aria-hidden="true"/);
+    assert.ok(markup.includes('<symbol id="'+id+'"'),id);
+  }
+});
+
 test('the project scenes and navigation replace the gallery and manual shape controls',()=>{
   const html=readFileSync('index.html','utf8');
   const source=readFileSync('src/folio/main.js','utf8');
