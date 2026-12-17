@@ -1,25 +1,28 @@
 # Frenzter Padal
 
-A static portfolio for my web applications and research at the University of San Carlos. It runs without a build step, external scripts, API keys or tracking.
+[Portfolio](https://frenzter-portfolio.vercel.app/) · [Résumé](Frenzter-Padal-Resume.pdf) · [GitHub](https://github.com/frenxpog1)
 
-## Run locally
+I study computer science at the University of San Carlos in Cebu. My portfolio pairs a moving 3D chess knight with the things I build, from Cebuano language research to professional Mobile Legends forecasts.
 
-From this directory, run `python3 -m http.server 4173` and open [localhost:4173](http://localhost:4173). The WebGL scene uses native JavaScript modules and needs an HTTP server.
+## Selected work
 
-## Inside the site
+- **Binisaya-Calibrated Similarity** is my ongoing undergraduate thesis. The [Likoliko prototype](https://likoliko-v3.vercel.app/) compares possible pronunciations. The separate [JavaScript review portal](https://confusable-drugs.vercel.app/demo.html) lets visitors try the reviewer and administrator views with fictional pairs. The [research repository](https://github.com/frenxpog1/Binisaya-Calibrated-Similarity) documents our methods and preliminary results.
+- **[MPL Predictor](https://mlbb-mpl-predictor.vercel.app/)** compares forecasts against an Elo baseline across four leagues. The [historical evaluation](https://github.com/frenxpog1/mlbb-mpl-predictor/blob/main/v2/notes/SCOREBOARD.md) covers 3,492 series.
+- **[PILOTERS](https://piloters.vercel.app/)** demonstrates coaching quotes, scheduling and booking progress.
+- **[Tinig Studio](https://tinig-studio-xi.vercel.app/)** turns a script and voice sample into English or Tagalog narration.
+- **[Frenz Society](https://frenzsociety.vercel.app/)** simulates a town where residents work, spend and make their own decisions.
 
-- `index.html` contains the project directory, public demo links and contact details. The main content and project links also work with JavaScript disabled.
-- `forms.mjs` builds an original chess knight from cross-sections, a trefoil knot and a spherical harmonic. `scene.mjs` renders them in WebGL, with static projections as fallbacks. The arrow keys rotate the object and Home resets the view.
-- `site.js` supplies the project examples, illustrations and opening study. The examples are snapshots, so visitors never send recordings, prescriptions or bookings through this site.
-- The local Geist and Geist Mono fonts are distributed under the [SIL Open Font License](assets/OFL.txt). The PILOTERS crest is from my coaching demo.
+## Local development
 
-## Evidence
+Use Node.js 22 or later. Run `npm ci` and `npm run dev`. The portfolio requires no API keys.
 
-[Binisaya-Calibrated Similarity](https://github.com/frenxpog1/Binisaya-Calibrated-Similarity/blob/main/docs/evaluation.md) reports the preliminary comparison on 696 fully reviewed pairs. The demo uses a different score from the thesis composite.
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Check the project data, navigation, particle transitions, chess replay and fallback renderer. |
+| `npm run build` | Build the production site in `dist/`. |
+| `npm run preview` | Serve the production build locally. |
+| `npm run preview:file` | Create a standalone HTML copy with fonts, artwork and the résumé embedded. |
 
-[The forecasting scoreboard](https://github.com/frenxpog1/mlbb-mpl-predictor/blob/main/v2/notes/SCOREBOARD.md) records the round 482 pre-match benchmark. The evaluation used historical development data. The four league counts sum to 3,492 series. No claim about future performance is implied.
+The [portfolio data](src/shared/portfolioData.js) supplies the links, interactive examples and research notes. The [renderer](src/folio/stage.js) uses Three.js and switches to Canvas when WebGL is unavailable. Drag the sculpture or use the arrow keys, press Home to reset it, or pause animation from the header. The site respects reduced motion and starts with sound off.
 
-## Before publishing
-
-Run `node --test checks/*.test.mjs`. On desktop and mobile, check the four project dialogs, PDF, keyboard navigation, pause control, static fallback, opening study and external links. Vercel uses the Other preset with the repository root as the output.
-
+The site includes [Three.js](public/assets/THREE-LICENSE.txt), [Geist and Geist Mono](public/assets/OFL.txt).

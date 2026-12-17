@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-225 -145 450 290">
+<svg width="900" height="580" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="-225 -145 450 290">
 <defs><linearGradient id="f0" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#dbf9ff"/><stop offset="0.18" stop-color="#fff"/><stop offset="0.4" stop-color="#6bcfff"/><stop offset="0.56" stop-color="#1460ad"/><stop offset="0.58" stop-color="#041934"/><stop offset="0.86" stop-color="#6bcfff"/><stop offset="1" stop-color="#dbf9ff"/></linearGradient>
 <linearGradient id="f1" x1="0.9" y1="0" x2="0.1" y2="1"><stop offset="0" stop-color="#6bcfff"/><stop offset="0.18" stop-color="#1460ad"/><stop offset="0.4" stop-color="#041934"/><stop offset="0.56" stop-color="#1460ad"/><stop offset="0.58" stop-color="#6bcfff"/><stop offset="0.86" stop-color="#dbf9ff"/><stop offset="1" stop-color="#fff"/></linearGradient>
 <linearGradient id="f2" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="0.18" stop-color="#dbf9ff"/><stop offset="0.4" stop-color="#6bcfff"/><stop offset="0.56" stop-color="#dbf9ff"/><stop offset="0.58" stop-color="#fff"/><stop offset="0.86" stop-color="#6bcfff"/><stop offset="1" stop-color="#1460ad"/></linearGradient>
@@ -13,4 +13,4 @@
 <polygon points="70,-4 44,35 86,7 150,-32" fill="url(#f2)"/>
 <polygon points="39,47 94,28 10,110" fill="url(#f1)"/>
 <polygon points="39,47 10,110 29,65 94,28" fill="url(#f2)"/><polygon points="0,53 16,32 0,96" fill="url(#f0)"/><polygon points="0,110 18,112 0,133" fill="url(#f2)"/></g></defs>
-<use href="#foil"/><use href="#foil" transform="scale(-1 1)"/></svg>
+<use xlink:href="#foil"/><use xlink:href="#foil" transform="scale(-1 1)"/></svg>
