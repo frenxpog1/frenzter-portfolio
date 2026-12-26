@@ -13,7 +13,7 @@ I study computer science at the University of San Carlos in Cebu. My portfolio p
 - **Binisaya-Calibrated Similarity** is my ongoing undergraduate thesis. The [Likoliko prototype](https://likoliko-v3.vercel.app/) compares possible pronunciations. The separate [JavaScript review portal](https://confusable-drugs.vercel.app/demo.html) lets visitors try the reviewer and administrator views with fictional pairs. The [research repository](https://github.com/frenxpog1/Binisaya-Calibrated-Similarity) documents our methods and preliminary results.
 - **[MPL Predictor](https://mlbb-mpl-predictor.vercel.app/)** compares forecasts against an Elo baseline across four leagues. The [historical evaluation](https://github.com/frenxpog1/mlbb-mpl-predictor/blob/main/v2/notes/SCOREBOARD.md) covers 3,492 series.
 - **[PILOTERS](https://piloters.vercel.app/)** demonstrates coaching quotes, scheduling and booking progress.
-- **[Tinig Studio](https://tinig-studio-xi.vercel.app/)** turns a script and voice sample into English or Tagalog narration.
+- **[AquarUse](https://github.com/frenxpog1/aquaruse)** tracks laundry orders, partial payments and supply usage with JavaScript, PHP and MySQL.
 - **[Frenz Society](https://frenzsociety.vercel.app/)** simulates a town where residents work, spend and make their own decisions.
 
 ## Local development

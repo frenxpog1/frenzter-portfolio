@@ -10,7 +10,7 @@ export const scenes=[
   {id:'likoliko',form:2,tint:[1,.46,.22],size:.94},
   {id:'mpl',form:4,tint:[.45,1,.64],size:1.03},
   {id:'piloters',form:6,tint:[.22,.6,1],size:.96},
-  {id:'tinig',form:3,tint:[.99,.33,.62],size:.94},
+  {id:'aquaruse',form:3,tint:[.18,.88,.8],size:.94},
   {id:'archive',form:1,tint:[.52,.47,1],size:.69},
   {id:'about',form:0,tint:[.34,.62,1],size:.36},
   {id:'contact',form:5,tint:[.24,.52,1],size:.91}

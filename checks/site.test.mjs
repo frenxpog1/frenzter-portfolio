@@ -42,7 +42,11 @@ test('all required static assets and entry pages exist', () => {
 
 test('portfolio data keeps authentic MPL totals and project invariants', () => {
   assert.equal(SELECTED_WORK.length, 4);
-  assert.equal(MORE_PROJECTS.length, 5);
+  assert.equal(MORE_PROJECTS.length, 4);
+  const featured = SELECTED_WORK.find(p => p.key === 'aquaruse');
+  assert.equal(featured.secondaryAction.url, 'https://github.com/frenxpog1/aquaruse');
+  assert.ok(featured.examples.some(([, , note]) => note.includes('₱50')));
+  assert.equal(new Set([...SELECTED_WORK, ...MORE_PROJECTS].map(p => p.name)).size, 8);
   const mpl = SELECTED_WORK.find((p) => p.key === 'mpl');
   const leagues = mpl.examples.filter(([k]) => ['PH', 'ID', 'MY', 'SG'].includes(k));
   assert.equal(leagues.length, 4);

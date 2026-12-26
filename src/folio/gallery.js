@@ -56,16 +56,31 @@ export function draw(c,key,t,x,y,wing){
     }
     label('PILOTERS','italic 800 88px Geist',500,484);
   }else{
-    gradient('#210f30','#62284e');
-    for(let i=-56;i<=56;i++){
-      const u=i/56, a=Math.cos(u*1.55)**.65;
-      const r=a*(95+55*Math.sin(15*u+t*1.7)+42*Math.sin(6*u-t+x)+28*Math.cos(50*u+t*2));
-      c.fillStyle='hsl('+(18+u*45+Math.sin(t+i*.2)*10)+' 95% 71%)';
-      c.beginPath();
-      if(c.roundRect)c.roundRect(497+i*9,310-r,5,2*r+2,3);
-      else c.rect(497+i*9,310-r,5,2*r+2);
-      c.fill();
+    gradient('#041e2d','#086964');
+    // A shop ticket beside the glazed door of a front-loading washer.
+    c.save();c.translate(232,315);
+    for(let i=0;i<12;i++){
+      c.strokeStyle=i===0?'#83eee4':'#4bdcd68c';
+      c.lineWidth=i===0?12:2;
+      c.beginPath();c.arc(0,0,174-i*4,0,Math.PI*2);c.stroke();
     }
-    label('Tinig Studio','500 53px Geist',500,549,'#ffdecf');
+    c.beginPath();c.arc(0,0,124,0,Math.PI*2);c.clip();
+    for(let j=0;j<4;j++){
+      c.beginPath();c.moveTo(-140,140);
+      for(let u=-140;u<=140;u++)c.lineTo(u,-28+j*25+Math.sin(u*.027+t+j*1.42)*21);
+      c.lineTo(140,140);c.fillStyle=['#13889e','#39b8bd','#88eae2','#d3fff8'][j];c.fill();
+    }
+    c.restore();c.save();c.translate(673,320);c.rotate(.055);
+    c.fillStyle='#f2fff9';c.shadowBlur=34;c.shadowColor='#00152188';
+    c.fillRect(-210,-168,420,336);c.shadowBlur=0;
+    const ink='#07363e';
+    label('AquarUse','600 51px Geist',0,-93,ink);
+    label('WASH AND FOLD    /    02 LOADS','17px Geist Mono',0,-47,ink);
+    c.fillStyle=ink;
+    for(let i=-174;i<174;i+=14)c.fillRect(i,-19,7,2);
+    label('TOTAL   130.00     PAID   80.00','17px Geist Mono',0,23,ink);
+    label('₱50 due','600 47px Geist',0,85,ink);
+    for(let i=-121;i<121;i+=6)c.fillRect(i,109,1+(i*i%5),27);
+    c.restore();
   }
 }

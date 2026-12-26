@@ -5,18 +5,16 @@ import {draw} from './gallery.js';
 const $=s=>document.querySelector(s);
 const externalArrow='<svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-out"/></svg>';
 const nextArrow='<svg class="arrow" aria-hidden="true" focusable="false"><use href="#arrow-right"/></svg>';
-const titles=['<em>Likoliko</em>','MPL <em>Predictor</em>','PILOTERS','Tinig <em>Studio</em>'];
+const titles=['<em>Likoliko</em>','MPL <em>Predictor</em>','PILOTERS','Aquar<em>Use</em>'];
 const summaries={
-  piloters:'Players can find a coach and book a session without sharing their game login. I designed the scheduling and messaging flow for this demo.',
-  tinig:'Record a voice sample on your phone and add a script. Tinig prepares the audio for a speech model and returns the English or Tagalog narration in one file.'
+  piloters:'Players can find a coach and book a session without sharing their game login. I designed the scheduling and messaging flow for this demo.'
 };
 
 function detail({key,metric}){
   if(key==='likoliko')return `<div class="word"><b>Tape</b>${nextArrow}<span>teyp · tep · tip</span></div>`;
   if(key==='mpl')return `<div class="score"><strong>${metric}</strong><span>Model accuracy<br>2,289 of 3,492 past series</span></div>`;
   if(key==='piloters')return '<div class="steps"><span>Find</span><i></i><span>Book</span><i></i><span>Track</span></div>';
-  const bars='<i></i>'.repeat(51);
-  return '<div class="audio-detail"><span aria-hidden="true">'+bars+'</span>16 kHz · mono WAV</div>';
+  return '<div class="steps"><span>Pending</span><i></i><span>Ongoing</span><i></i><span>Complete</span></div>';
 }
 
 export function buildWork(){
@@ -38,11 +36,6 @@ export function buildWork(){
     </article>`).join('');
   $('#more').innerHTML=MORE_PROJECTS.map(p=>`<a href="${p.url}"><b>${p.name}</b><span>${p.desc}</span>${externalArrow}</a>`).join('');
   $('#skills').innerHTML=STACK.map(p=>`<div><div class="micro">${p.group}</div><p>${p.items}</p></div>`).join('');
-  document.querySelectorAll('.audio-detail i').forEach((bar,i)=>{
-    const amp=Math.abs(Math.cos(i*.46)*Math.sin(i*.115));
-    bar.style.height=Math.round(15+85*amp)+'%';
-    bar.style.animationDelay='-'+(i*.083).toFixed(3)+'s';
-  });
   const word=$('.word');
   let elapsed=0,index=0;
   return dt=>{
